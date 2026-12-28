@@ -58,6 +58,31 @@ exports.create = async (req, res) => {
   }
 };
 
+exports.updateByAdmin = async (req, res) => {
+  try {
+    //ID validation
+    if (!IDValidator(req.params.id)) {
+      return res.json("invalid ID");
+    }
+
+    //checking if the user exsits
+    const user = await UsersModel.findOne({ _id: req.params.id });
+    if (!user) {
+      return res.json("no such user");
+    }
+
+    const { fullname, username, email, phone, role } = req.body;
+
+    await UsersModel.updateOne(
+      { _id: req.params.id },
+      { fullname, username, email, phone, role },
+    );
+    res.json("user updated successfully");
+  } catch (error) {
+    res.json(`operation field: ${error}`);
+  }
+};
+
 // manage ban users
 exports.ban = async (req, res) => {
   //ID validation
