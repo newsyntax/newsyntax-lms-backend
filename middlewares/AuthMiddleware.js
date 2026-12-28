@@ -7,7 +7,7 @@ module.exports = async (req, res, next) => {
   if (authHead?.length < 2) {
     return res.json("this route is not accessable,you must be login first");
   } else if (!authHead) {
-    return res.json("no user token detected, sig in first");
+    return res.json("no user token detected, sign in first");
   } else {
     try {
       // verify the token
