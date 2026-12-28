@@ -56,6 +56,54 @@ exports.signup = async (req, res) => {
 };
 
 exports.signin = async (req, res) => {
-  //code
-  res.json("signin");
+  try {
+    const { identifier, password } = req.body;
+
+    //checking if the user exists
+    const user = await UsersModel.findOne({
+      $or: [
+        { username: identifier },
+        { email: identifier },
+        { phone: identifier },
+      ],
+    });
+
+    if (!user) {
+      return res
+        .status(409)
+        .json("no such user, please signup and try agian later");
+    }
+
+    //checking if the user already banned
+    const isUserBanned = await BanUsersModel.findOne({
+      $or: [
+        { username: identifier },
+        { email: identifier },
+        { phone: identifier },
+      ],
+    });
+    if (isUserBanned) {
+      return res
+        .status(409)
+        .json("your account banned before, try again later");
+    }
+
+    //check the user password correctness
+    const isCorrectPassword = await bcrypt.compare(password, user.password);
+
+    if (!isCorrectPassword) {
+      return res.json(
+        "your username or password is incorrect, try again later",
+      );
+    }
+
+    //generating the token
+    const token = jwt.sign({ _id: user.id }, process.env.JWT_SECRET, {
+      expiresIn: "30d",
+    });
+
+    res.json(token);
+  } catch (error) {
+    return res.json(`oparation faild: \n ${error}`);
+  }
 };
