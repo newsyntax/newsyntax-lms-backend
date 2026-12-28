@@ -103,6 +103,25 @@ exports.editUserRole = async (req, res) => {
   }
 };
 
+exports.delete = async (req, res) => {
+  //ID validation
+  if (!IDValidator(req.params.id)) {
+    return res.json("invalid ID");
+  }
+  try {
+    //checking if the user exsits
+    const user = await UsersModel.findOne({ _id: req.params.id });
+    if (!user) {
+      return res.json("no such user");
+    }
+
+    await UsersModel.deleteOne({ _id: req.params.id });
+    res.json(`user deleted successfully`);
+  } catch (error) {
+    res.json(`operation field: ${error}`);
+  }
+};
+
 // manage ban users
 exports.ban = async (req, res) => {
   //ID validation

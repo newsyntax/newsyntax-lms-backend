@@ -15,6 +15,9 @@ router
 router
   .route("/:id/role")
   .put(AuthMiddeware, IsAdminMiddleware, controller.editUserRole);
+router
+  .route("/:id/delete")
+  .delete(AuthMiddeware, IsAdminMiddleware, controller.delete);
 
 //manage ban users
 router.route("/:id/ban").post(AuthMiddeware, IsAdminMiddleware, controller.ban);
