@@ -1,9 +1,13 @@
 const express = require("express");
 const router = express.Router();
 const controller = require("../controllers/UsersController");
+const AuthMiddeware = require("../middlewares/AuthMiddleware");
+const IsAdminMiddleware = require("../middlewares/IsAdminMiddleware");
 
 //manage users
-router.route("/all").get(controller.getAllUsers);
+router
+  .route("/all")
+  .get(AuthMiddeware, IsAdminMiddleware, controller.getAllUsers);
 router.route("/new").post(controller.create);
 
 //manage ban users
