@@ -17,7 +17,7 @@ module.exports = async (req, res, next) => {
 
       //find the user based on token payload
       const user = await UsersModel.findOne({ _id: isValidToken._id }).select(
-        "password",
+        "-password",
       );
       if (!user) {
         return res.json("invalid user");
