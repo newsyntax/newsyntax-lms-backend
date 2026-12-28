@@ -2,8 +2,12 @@ const express = require("express");
 const router = express.Router();
 const controller = require("../controllers/UsersController");
 
+//manage users
 router.route("/all").get(controller.getAllUsers);
+
+//manage ban users
 router.route("/:id/ban").post(controller.ban);
 router.route("/ban/all").get(controller.getAllBannedUsers);
+router.route("/:id/unban").delete(controller.unban);
 
 module.exports = router;
