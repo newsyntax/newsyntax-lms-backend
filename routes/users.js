@@ -4,6 +4,7 @@ const controller = require("../controllers/UsersController");
 
 //manage users
 router.route("/all").get(controller.getAllUsers);
+router.route("/new").post(controller.create);
 
 //manage ban users
 router.route("/:id/ban").post(controller.ban);

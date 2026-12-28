@@ -1,12 +1,64 @@
 const UsersModel = require("../models/User");
 const BanUserModel = require("../models/BanUsers");
 const IDValidator = require("../validators/IDValidator");
+const validator = require("../validators/UserValidator");
+const bcrypt = require("bcrypt");
 
+// manage users
 exports.getAllUsers = async (req, res) => {
   const users = await UsersModel.find({});
   res.json(users);
 };
 
+exports.create = async (req, res) => {
+  //information validation
+  const isValidInfos = validator(req.body);
+  if (!isValidInfos) {
+    return res.json(isValidInfos);
+  }
+
+  try {
+    const { fullname, username, email, phone, password, role } = req.body;
+
+    //checking if the user already exists
+    const isUserAlreadyExists = await UsersModel.findOne({
+      $or: [{ username }, { email }, { phone }],
+    });
+
+    if (isUserAlreadyExists) {
+      return res.status(409).json("user already exsits, you can not signup");
+    }
+
+    //checking if the user already banned
+    const isUserBanned = await BanUserModel.findOne({
+      $or: [{ username }, { email }, { phone }],
+    });
+    if (isUserBanned) {
+      return res
+        .status(409)
+        .json("your account banned before, try again later");
+    }
+
+    //hashing or encryptign user password
+    const hashpassword = await bcrypt.hash(password, 5);
+
+    //save user info in database
+    const user = await UsersModel.create({
+      fullname,
+      username,
+      email,
+      phone,
+      password: hashpassword,
+      role,
+    });
+
+    res.json(`${user.fullname} - created successfully`);
+  } catch (error) {
+    return res.json(`oparation faild: \n ${error}`);
+  }
+};
+
+// manage ban users
 exports.ban = async (req, res) => {
   //ID validation
   if (!IDValidator(req.params.id)) {
