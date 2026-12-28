@@ -43,3 +43,8 @@ exports.ban = async (req, res) => {
     res.json(`operation field: ${error}`);
   }
 };
+
+exports.getAllBannedUsers = async (req, res) => {
+  const bannedUsers = await BanUserModel.find({});
+  res.json(bannedUsers);
+};
