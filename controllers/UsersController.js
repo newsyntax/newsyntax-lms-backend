@@ -58,6 +58,33 @@ exports.create = async (req, res) => {
   }
 };
 
+exports.updateUserByItSelf = async (req, res) => {
+  //ID validation
+  if (!IDValidator(req.user._id)) {
+    return res.json("invalid ID");
+  }
+  try {
+    //checking if the user exsits
+    const user = await UsersModel.findOne({ _id: req.user._id });
+    if (!user) {
+      return res.json("no such user");
+    }
+
+    const { fullname, username, email, phone, password, role } = req.body;
+
+    //hashing or encryptign user password
+    const hashpassword = await bcrypt.hash(password, 5);
+
+    await UsersModel.updateOne(
+      { _id: req.user._id },
+      { fullname, username, email, phone, password: hashpassword, role },
+    );
+    res.json("user updated successfully");
+  } catch (error) {
+    res.json(`operation field: ${error}`);
+  }
+};
+
 exports.updateByAdmin = async (req, res) => {
   //ID validation
   if (!IDValidator(req.params.id)) {

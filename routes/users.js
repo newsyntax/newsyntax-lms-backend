@@ -9,6 +9,7 @@ router
   .route("/all")
   .get(AuthMiddeware, IsAdminMiddleware, controller.getAllUsers);
 router.route("/new").post(AuthMiddeware, IsAdminMiddleware, controller.create);
+router.route("/update").put(AuthMiddeware, controller.updateUserByItSelf);
 router
   .route("/:id/update")
   .put(AuthMiddeware, IsAdminMiddleware, controller.updateByAdmin);
