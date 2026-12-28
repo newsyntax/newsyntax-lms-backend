@@ -42,6 +42,7 @@ exports.signup = async (req, res) => {
       email,
       phone,
       password: hashpassword,
+      role: "USER",
     });
 
     //generating the token
