@@ -3,8 +3,8 @@ module.exports = async (req, res, next) => {
   const UsersModel = require("../models/User");
 
   //   take the token
-  const authHead = req.header("authorization").split(" ");
-  if (authHead.length < 2) {
+  const authHead = req.header("authorization")?.split(" ");
+  if (authHead?.length < 2) {
     return res.json("this route is not accessable,you must be login first");
   } else {
     try {

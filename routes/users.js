@@ -8,11 +8,15 @@ const IsAdminMiddleware = require("../middlewares/IsAdminMiddleware");
 router
   .route("/all")
   .get(AuthMiddeware, IsAdminMiddleware, controller.getAllUsers);
-router.route("/new").post(controller.create);
+router.route("/new").post(AuthMiddeware, IsAdminMiddleware, controller.create);
 
 //manage ban users
-router.route("/:id/ban").post(controller.ban);
-router.route("/ban/all").get(controller.getAllBannedUsers);
-router.route("/:id/unban").delete(controller.unban);
+router.route("/:id/ban").post(AuthMiddeware, IsAdminMiddleware, controller.ban);
+router
+  .route("/ban/all")
+  .get(AuthMiddeware, IsAdminMiddleware, controller.getAllBannedUsers);
+router
+  .route("/:id/unban")
+  .delete(AuthMiddeware, IsAdminMiddleware, controller.unban);
 
 module.exports = router;
