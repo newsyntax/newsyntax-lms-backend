@@ -59,12 +59,11 @@ exports.create = async (req, res) => {
 };
 
 exports.updateByAdmin = async (req, res) => {
+  //ID validation
+  if (!IDValidator(req.params.id)) {
+    return res.json("invalid ID");
+  }
   try {
-    //ID validation
-    if (!IDValidator(req.params.id)) {
-      return res.json("invalid ID");
-    }
-
     //checking if the user exsits
     const user = await UsersModel.findOne({ _id: req.params.id });
     if (!user) {
@@ -78,6 +77,27 @@ exports.updateByAdmin = async (req, res) => {
       { fullname, username, email, phone, role },
     );
     res.json("user updated successfully");
+  } catch (error) {
+    res.json(`operation field: ${error}`);
+  }
+};
+
+exports.editUserRole = async (req, res) => {
+  //ID validation
+  if (!IDValidator(req.params.id)) {
+    return res.json("invalid ID");
+  }
+  try {
+    //checking if the user exsits
+    const user = await UsersModel.findOne({ _id: req.params.id });
+    if (!user) {
+      return res.json("no such user");
+    }
+
+    const { role } = req.body;
+
+    await UsersModel.updateOne({ _id: req.params.id }, { role });
+    res.json(`user updated to ${role} successfully`);
   } catch (error) {
     res.json(`operation field: ${error}`);
   }

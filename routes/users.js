@@ -12,6 +12,9 @@ router.route("/new").post(AuthMiddeware, IsAdminMiddleware, controller.create);
 router
   .route("/:id/update")
   .put(AuthMiddeware, IsAdminMiddleware, controller.updateByAdmin);
+router
+  .route("/:id/role")
+  .put(AuthMiddeware, IsAdminMiddleware, controller.editUserRole);
 
 //manage ban users
 router.route("/:id/ban").post(AuthMiddeware, IsAdminMiddleware, controller.ban);
