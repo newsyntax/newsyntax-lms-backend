@@ -28,7 +28,7 @@ exports.create = async (req, res) => {
       teacher,
       href,
     });
-    res.json(`${course} created successfully`);
+    res.json(`${course.title} - created successfully`);
   } catch (error) {
     return res.json(`operation faild: ${error}`);
   }
