@@ -9,6 +9,10 @@ const schema = mongoose.Schema(
       type: String,
       required: true,
     },
+    href: {
+      type: String,
+      required: true,
+    },
     support: {
       type: String,
       required: true,
