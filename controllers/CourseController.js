@@ -1,5 +1,4 @@
 const CoursesModel = require("../models/Course");
-const CourseValidator = require("../validators/CourseValidator");
 
 exports.getAllCourses = async (req, res) => {
   try {
@@ -7,5 +6,30 @@ exports.getAllCourses = async (req, res) => {
     res.json(courses);
   } catch (error) {
     return req.json(`operation faild: ${error}`);
+  }
+};
+
+exports.create = async (req, res) => {
+  const { title, caption, support, discount, cover, teacher, href } = req.body;
+  try {
+    //check if the course already exsist
+    const isCourseAlreadyExists = await CoursesModel.findOne({ href });
+    if (isCourseAlreadyExists) {
+      return res.json(`${href} already exits, please create a new course`);
+    }
+
+    //creating a new course
+    const course = await CoursesModel.create({
+      title,
+      caption,
+      support,
+      discount,
+      cover,
+      teacher,
+      href,
+    });
+    res.json(`${course} created successfully`);
+  } catch (error) {
+    return res.json(`operation faild: ${error}`);
   }
 };
