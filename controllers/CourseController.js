@@ -24,12 +24,13 @@ exports.create = async (req, res) => {
       caption,
       support,
       discount,
-      cover,
+      cover: req.file.filename,
       teacher,
       href,
     });
     res.json(`${course.title} - created successfully`);
   } catch (error) {
+    console.log(error);
     return res.json(`operation faild: ${error}`);
   }
 };

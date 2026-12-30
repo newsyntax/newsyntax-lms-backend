@@ -1,6 +1,10 @@
 const IsAdminMiddleware = require("../middlewares/IsAdminMiddleware");
 const AuthMiddleware = require("../middlewares/AuthMiddleware");
 const courseController = require("../controllers/CourseController");
+const courseCoverDestination = require("../utils/ImageUploader");
+const courseCoverUploader = courseCoverDestination(
+  `${__dirname}/../public/courses-covers`,
+);
 
 const express = require("express");
 const router = express.Router();
@@ -11,6 +15,11 @@ router
 
 router
   .route("/new")
-  .post(AuthMiddleware, IsAdminMiddleware, courseController.create);
+  .post(
+    AuthMiddleware,
+    IsAdminMiddleware,
+    courseCoverUploader.single("cover"),
+    courseController.create,
+  );
 
 module.exports = router;
