@@ -2,7 +2,7 @@ const multer = require("multer");
 const path = require("path");
 const crypto = require("crypto");
 
-module.exports = (destination) => {
+module.exports = (destination, fileSizeLimit) => {
   const storage = multer.diskStorage({
     destination: (req, file, cb) => {
       const fileUploadPath = path.resolve(destination);
@@ -20,5 +20,5 @@ module.exports = (destination) => {
     },
   });
 
-  return multer({ storage, limits: { fileSize: 10_000_000 } });
+  return multer({ storage, limits: { fileSize: fileSizeLimit } });
 };
