@@ -33,7 +33,7 @@ exports.removeOne = async (req, res) => {
 
   //id validation
   const isValidID = IDValidatot(id);
-  if (isValidID) {
+  if (!isValidID) {
     return res.json(isValidID);
   }
   try {

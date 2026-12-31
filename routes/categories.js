@@ -13,7 +13,7 @@ router
   .post(AuthMiddleware, IsAdminMiddleware, CategoryController.create);
 
 router
-  .route("/remove")
-  .post(AuthMiddleware, IsAdminMiddleware, CategoryController.removeOne);
+  .route("/:id/remove")
+  .delete(AuthMiddleware, IsAdminMiddleware, CategoryController.removeOne);
 
 module.exports = router;

@@ -1,4 +1,5 @@
 const CoursesModel = require("../models/Course");
+const CategoriesModel = require("../models/Category");
 
 exports.getAll = async (req, res) => {
   try {
@@ -19,7 +20,11 @@ exports.createCourse = async (req, res) => {
       return res.json("course already exits");
     }
 
-    // check if the category exists
+    //check is the category  exits
+    const isCategoryAlreadyExsits = await CategoriesModel.findOne({ _id: id });
+    if (!isCategoryAlreadyExsits) {
+      return res.json("no such category");
+    }
 
     //chekc if the teacher exits
 
