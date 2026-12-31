@@ -12,4 +12,8 @@ router
   .route("/new")
   .post(AuthMiddleware, IsAdminMiddleware, CategoryController.create);
 
+router
+  .route("/remove")
+  .post(AuthMiddleware, IsAdminMiddleware, CategoryController.removeOne);
+
 module.exports = router;
