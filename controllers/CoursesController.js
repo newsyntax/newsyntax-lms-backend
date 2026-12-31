@@ -8,3 +8,33 @@ exports.getAll = async (req, res) => {
     return res.json(`operation field: ${error}`);
   }
 };
+
+exports.createCourse = async (req, res) => {
+  const { title, caption, href, cover, support, teacher, category } = req.body;
+
+  try {
+    //check if the course already created
+    const isCourseAlready = await CoursesModel.findOne({ href });
+    if (isCourseAlready) {
+      return res.json("course already exits");
+    }
+
+    // check if the category exists
+
+    //chekc if the teacher exits
+
+    //create new course
+    const course = await CoursesModel.create({
+      title,
+      caption,
+      href,
+      cover: req.file.originalname,
+      support,
+      teacher,
+      category,
+    });
+    res.json(`${course.title} - created successfully`);
+  } catch (error) {
+    return res.json(`operation field: ${error}`);
+  }
+};
