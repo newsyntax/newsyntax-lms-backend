@@ -1,4 +1,5 @@
 const CategoriesModel = require("../models/Category");
+const IDValidatot = require("../validators/IDValidator");
 
 exports.getAll = async (req, res) => {
   try {
@@ -22,6 +23,29 @@ exports.create = async (req, res) => {
     //create new category
     const category = await CategoriesModel.create({ title, href });
     res.json(`${category.title} - created successfully`);
+  } catch (error) {
+    return res.json(`operation field: ${error}`);
+  }
+};
+
+exports.removeOne = async (req, res) => {
+  const { id } = req.params;
+
+  //id validation
+  const isValidID = IDValidatot(id);
+  if (isValidID) {
+    return res.json(isValidID);
+  }
+  try {
+    //check is the category  exits
+    const isCategoryAlreadyExsits = await CategoriesModel.findOne({ _id: id });
+    if (!isCategoryAlreadyExsits) {
+      return res.json("no such category");
+    }
+
+    //remove category
+    await CategoriesModel.deleteOne({ _id: id });
+    res.json("category removed");
   } catch (error) {
     return res.json(`operation field: ${error}`);
   }
