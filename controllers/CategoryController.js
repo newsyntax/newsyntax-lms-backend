@@ -28,6 +28,24 @@ exports.create = async (req, res) => {
   }
 };
 
+exports.updateOne = async (req, res) => {
+  try {
+    const { title, href, id } = req.body;
+
+    //check is category exits
+    const isCategoryExsists = await CategoriesModel.findOne({ _id: id });
+    if (!isCategoryExsists) {
+      return res.json("no such category");
+    }
+
+    //update category
+    await CategoriesModel.updateOne({ title, href });
+    res.json(`categry - updated successfully`);
+  } catch (error) {
+    return res.json(`operation field: ${error}`);
+  }
+};
+
 exports.removeOne = async (req, res) => {
   const { id } = req.params;
 

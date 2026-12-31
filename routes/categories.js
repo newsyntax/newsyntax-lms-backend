@@ -13,6 +13,10 @@ router
   .post(AuthMiddleware, IsAdminMiddleware, CategoryController.create);
 
 router
+  .route("/update")
+  .put(AuthMiddleware, IsAdminMiddleware, CategoryController.updateOne);
+
+router
   .route("/:id/remove")
   .delete(AuthMiddleware, IsAdminMiddleware, CategoryController.removeOne);
 
