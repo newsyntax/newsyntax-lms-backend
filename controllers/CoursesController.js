@@ -21,7 +21,9 @@ exports.createCourse = async (req, res) => {
     }
 
     //check is the category  exits
-    const isCategoryAlreadyExsits = await CategoriesModel.findOne({ _id: id });
+    const isCategoryAlreadyExsits = await CategoriesModel.findOne({
+      _id: category,
+    });
     if (!isCategoryAlreadyExsits) {
       return res.json("no such category");
     }
@@ -33,7 +35,7 @@ exports.createCourse = async (req, res) => {
       title,
       caption,
       href,
-      cover: req.file.originalname,
+      cover: req.file.filename,
       support,
       teacher,
       category,
