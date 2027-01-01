@@ -2,8 +2,12 @@ const TeachersModel = require("../models/Teacher");
 const bcrypt = require("bcrypt");
 
 exports.getAll = async (req, res) => {
-  const teachers = await TeachersModel.find({});
-  res.json(teachers);
+  try {
+    const teachers = await TeachersModel.find({});
+    res.json(teachers);
+  } catch (error) {
+    return res.json(`operation faild: ${error}`);
+  }
 };
 
 exports.create = async (req, res) => {
