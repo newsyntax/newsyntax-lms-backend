@@ -1,5 +1,6 @@
 const CoursesModel = require("../models/Course");
 const CategoriesModel = require("../models/Category");
+const TeachersModel = require("../models/Teacher");
 
 exports.getAll = async (req, res) => {
   try {
@@ -32,6 +33,12 @@ exports.createCourse = async (req, res) => {
     }
 
     //chekc if the teacher exits
+    const isTeacherAlreadyExsits = await TeachersModel.findOne({
+      _id: teacher,
+    });
+    if (!isTeacherAlreadyExsits) {
+      return res.json("no such teacher");
+    }
 
     //create new course
     const course = await CoursesModel.create({
