@@ -3,7 +3,10 @@ const CategoriesModel = require("../models/Category");
 
 exports.getAll = async (req, res) => {
   try {
-    const courses = await CoursesModel.find({});
+    const courses = await CoursesModel.find({})
+      .populate("teacher", "-password")
+
+      .populate("category");
     res.json(courses);
   } catch (error) {
     return res.json(`operation field: ${error}`);
