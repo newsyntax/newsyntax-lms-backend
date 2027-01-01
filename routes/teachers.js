@@ -29,6 +29,14 @@ router
     TeacherProfileUploader,
     TeachersController.updateOne,
   );
+router
+  .route("/teacher/update")
+  .put(
+    AuthMiddleware,
+    IsAdminMiddleware,
+    TeacherProfileUploader,
+    TeachersController.updateTeacherByItSelf,
+  );
 
 router
   .route("/remove")
