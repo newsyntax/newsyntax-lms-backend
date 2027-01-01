@@ -3,9 +3,23 @@ const router = express.Router();
 const IsAdminMiddleware = require("../middlewares/IsAdminMiddleware");
 const AuthMiddleware = require("../middlewares/AuthMiddleware");
 const TeachersController = require("../controllers/TeachersController");
+const Uploader = require("../middlewares/UploaderMiddleware");
+const TeacherProfileUploader = Uploader(
+  `${__dirname}/../uploads/teachers_profiles`,
+  1_000_000,
+).single("profile");
 
 router
   .route("/all")
   .get(AuthMiddleware, IsAdminMiddleware, TeachersController.getAll);
+
+router
+  .route("/new")
+  .post(
+    AuthMiddleware,
+    IsAdminMiddleware,
+    TeacherProfileUploader,
+    TeachersController.create,
+  );
 
 module.exports = router;
