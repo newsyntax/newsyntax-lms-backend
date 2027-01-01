@@ -21,5 +21,13 @@ router
     TeacherProfileUploader,
     TeachersController.create,
   );
+router
+  .route("/update")
+  .put(
+    AuthMiddleware,
+    IsAdminMiddleware,
+    TeacherProfileUploader,
+    TeachersController.updateOne,
+  );
 
 module.exports = router;

@@ -1,5 +1,6 @@
 const TeachersModel = require("../models/Teacher");
 const bcrypt = require("bcrypt");
+const IDValidator = require("../validators/IDValidator");
 
 exports.getAll = async (req, res) => {
   try {
@@ -37,6 +38,36 @@ exports.create = async (req, res) => {
     });
 
     res.json(`${teacher.fullname} - teacher created`);
+  } catch (error) {
+    return res.json(`operation faild: ${error}`);
+  }
+};
+
+exports.updateOne = async (req, res) => {
+  const { id, fullname, username, email, phone, profile } = req.body;
+  //ID validation
+  if (!IDValidator(id)) {
+    return res.json("invalid ID");
+  }
+  try {
+    //check is the teacher exsits
+    const isTeacherExits = await TeachersModel.findOne({ _id: id });
+    if (!isTeacherExits) {
+      return res.json("no such teacher");
+    }
+
+    //update teacher
+    await TeachersModel.updateOne(
+      { _id: id },
+      {
+        fullname,
+        username,
+        email,
+        phone,
+        profile: req.file.filename,
+      },
+    );
+    res.json("teacher updated");
   } catch (error) {
     return res.json(`operation faild: ${error}`);
   }
