@@ -30,4 +30,8 @@ router
     TeachersController.updateOne,
   );
 
+router
+  .route("/remove")
+  .delete(AuthMiddleware, IsAdminMiddleware, TeachersController.removeOne);
+
 module.exports = router;
