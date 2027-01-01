@@ -4,6 +4,8 @@ const IsAdminMiddleware = require("../middlewares/IsAdminMiddleware");
 const AuthMiddleware = require("../middlewares/AuthMiddleware");
 const TeachersController = require("../controllers/TeachersController");
 
-router.route("/all").get();
+router
+  .route("/all")
+  .get(AuthMiddleware, IsAdminMiddleware, TeachersController.getAll);
 
 module.exports = router;
